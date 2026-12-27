@@ -27,25 +27,34 @@ class TaskRepository {
      * Q4 – Expose the current task list and subsequent changes.
      */
     fun observeTasks(): Flow<List<Task>> {
-        // TODO Q4-1: Return the task stream as a read-only Flow.
-        // Hint: use _tasks.asStateFlow().
-        return flowOf(initialTasks)
+        // Return the task stream as a read-only Flow
+        return _tasks.asStateFlow()
     }
 
     /**
      * Q3 – Add a task to the in-memory collection.
      */
     suspend fun addTask(title: String) {
-        // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
-        // Suggested description: "No description provided."
-        // Do not replace the entire existing list.
+        val newTask = Task(
+            id = ( _tasks.value.maxOfOrNull { it.id } ?: 0) + 1,
+            title = title,
+            description = "No description",
+            isCompleted = false
+        )
+
+        _tasks.value = _tasks.value + newTask
     }
 
     /**
      * Q3 – Change the completion status of the task with the given id.
      */
     suspend fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
-        // TODO Q3-2: Update only the task whose id matches taskId.
-        // Keep all other task properties and list entries unchanged.
+        _tasks.value = _tasks.value.map { task ->
+            if (task.id == taskId) {
+                task.copy(isCompleted = isCompleted)
+            } else {
+                task
+            }
+        }
     }
 }

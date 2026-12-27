@@ -84,8 +84,12 @@ fun TaskScreenContent(
 
                 Button(
                     onClick = {
-                        // TODO Q2-1: Trim and validate taskTitle.
-                        // If it is not blank, call onAddTask(...) and clear the field.
+                        val trimmedTitle = taskTitle.trim()
+
+                        if (trimmedTitle.isNotBlank()) {
+                            onAddTask(trimmedTitle)
+                            taskTitle = ""
+                        }
                     }
                 ) {
                     Text("Add")
@@ -97,22 +101,34 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    Text(CircularProgressIndicator().toString())
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    Text(text = "There are no helpful Tasks!")
                 }
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
+                    LazyColumn() {
+                        items(uiState.tasks) { task ->
+                            Text(task.title)
+                        }
+                    }
                     // Reuse TaskItem for every row.
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
+                    uiState.tasks.forEach { task ->
+                        onTaskCompletionChange(task.id, task.isCompleted)
+                        }
+                    }
+
                 }
             }
         }
     }
-}
+
 
 @Preview(showBackground = true, name = "Task Manager - Sample Tasks")
 @Composable

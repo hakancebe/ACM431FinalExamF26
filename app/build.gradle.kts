@@ -37,4 +37,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    implementation(platform("androidx.compose:compose-bom:<version>"))
+    implementation("androidx.activity:activity-compose:<version>")
+    implementation("androidx.compose.material3:material3")
 }
